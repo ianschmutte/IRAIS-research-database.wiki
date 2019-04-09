@@ -1,6 +1,17 @@
 # Notes on checking entity resolution in the IRAIS files.
 
-*Fixing repeated matches will probably help with repeated workerids. Just need to decide how to consolidate the info in the repeated matches.*
+*Fixing repeated matches will probably help with repeated workerids. Just need to decide how to consolidate the info in the repeated matches.
+
+## Tasks
+
+* Check what changes when we have multiple observations on the same workerid X CNPJ across different DOH
+* Question: Do promotions (occupation changes) typically entail a new contracts (hire date)?
+* Build the following table:
+  * restrict to contracts with 2 obs
+  * restriction: first contract starts before current year. Second contract starts this year
+  * For all such pairs, record occupation change and distance between end month of first contract and start month of second contract
+  * Report crosstab of occ-change with date distance
+  * Does observed number of occupation changes make sense?
 
 ## Worker resolution
 
