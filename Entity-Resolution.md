@@ -23,6 +23,13 @@ The simplest solution is to choose a threshold number of jobs per year that seem
 
 Within year, roughly 99.8 percent of records are unique on PIS X PLANTID X DOH. Of the remainder, the key features that vary across records appear to be: earn_avg_mon and WORKER_LINKED_CEI. Hence, there is some reasonable evidence that these repeats are associated with the linked CEI contracts. Unfortunately, I don't really know exactly how these work.
 
+## Eliminate short contract method
+* getting rid of contracts that start and end within the same 2 month window eliminates many many repeated jobs.
+* This appraoch
+  * Does not eliminate repeats entirely
+  * May create some artificial holes in work histories. However, the PIS in most of these must be bogus anyway (does not correspond to a single person working "normal" jobs
+  *
+
 
 ### Need to decide how to record matches
 
@@ -32,6 +39,16 @@ I have some questions:
 * Does doh ever change within the same match without a corresponding change in occup or other job characteristics?
 * Within year there are not usually too many repeat observations, so within year, not too much to do regarding entity resolution.
 * Checking for number of repeated matches within year that have different doh
+
+### Facts from data exploration
+
+* If you only look at contracts active on 12/31, 
+  * only 300,000 duplicated pisXcnpj
+  * this seems to be associated with employment in different occupations
+  * Contracts repeated many many times appear to be associated with worker_linked_cei, or some other form of contracting
+  * These generally look like they may be repeating payments on contracts to specific linked CEI. So this is the CNPJ accurately reporting payments on multiple contracts let over the full year.
+  * The question is why is there a single PIS associated with all these contract payments?
+  * Also, these don't *all* have worker_linked_CEI. 
 
 ## Brainstorm a data structure for job matches that is easy to manipulate
 
