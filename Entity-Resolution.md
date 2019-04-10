@@ -2,8 +2,14 @@
 
 *Fixing repeated matches will probably help with repeated workerids. Just need to decide how to consolidate the info in the repeated matches.
 
+## Processing
+
+### Step 1: Unduplicate PIS x CNPJ x DOH within year. This is the fundamental unit of record moving forward.
+### Step 2: Decide how to resolve multiple PIS x CNPJ within year.
+
 ## Tasks
 
+* Duplicate records with the same PIS x CNPJ x DOH within the same year may have to do with occupation change?
 * Check what changes when we have multiple observations on the same workerid X CNPJ across different DOH
 * Question: Do promotions (occupation changes) typically entail a new contracts (hire date)?
 * Build the following table:
@@ -52,6 +58,22 @@ I have some questions:
 * Checking for number of repeated matches within year that have different doh
 
 ### Facts from data exploration
+
+* If you look at contracts with repeat obs of same PCD,
+  * there are very few instances
+  * repeat obs seem to have to do with work in different occupations
+  * Some records look like total duplicates, though we have not considered all possible fields.
+
+* Contracts with lots of repeat obs of same PC but different DOH seem like
+  * worker-initiated transfers
+  * end of fixed-term contracts (or multiple fixed term contracts)
+  * fixed term contracts layered on top of regular jobs?
+  * Repeated hires and fires into the same job (termination without cause)
+  * Perhaps these practices are concentrated into a few firms?
+  * Basically, they just look like pretty complex situations. 
+  * A lot of this seems to come from the Bank of Brazil [CHECKED THIS; IT'S not concentrated here. We just see BoB a lot because they are huge and CNPJ root is 00000000
+
+* Contracts with 2 repeat obs of same PC but different DOH
 
 * If you only look at contracts active on 12/31, 
   * only 300,000 duplicated pisXcnpj
