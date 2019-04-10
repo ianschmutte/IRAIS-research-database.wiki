@@ -13,5 +13,7 @@ These contracts can nearly be unduplicated by matching on the observed date of h
 
 Considering records with *the same PIS-CNPJ* but different DOH within the same year, we see quite a few (roughly 1,000,000 records per year). The vast majority (95-98 percent) are records with exactly 2 obs in the same year. These records seem to be associated with short-term contracts that either involve: temporary contracts, transfers either within or between plants, or some other arrangement. 
 
+In general, repeated contracts seem more prevalent in CNAE 75 (Public administration / defense)
+
 
 
